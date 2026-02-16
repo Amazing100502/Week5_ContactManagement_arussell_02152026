@@ -12,6 +12,7 @@ class Contact:
     def __str__(self):
         return f"{self.name}: {self.number}"
 
+
 class Node:
     '''
     Node class to represent a single entry in the hash table.
@@ -20,8 +21,7 @@ class Node:
         value (Contact): The value (Contact object) associated with the key.
         next (Node): Pointer to the next node in case of a collision.
     '''
-   
-   def __init__(self, key, value):
+    def __init__(self, key, value):
         self.key = key
         self.value = value
         self.next = None
@@ -30,21 +30,12 @@ class Node:
 class HashTable:
     '''
     HashTable class to represent a hash table for storing contacts.
-    Attributes:
-        size (int): The size of the hash table.
-        data (list): The underlying array to store linked lists for collision handling.
-    Methods:
-        hash_function(key): Converts a string key into an array index.
-        insert(key, value): Inserts a new contact into the hash table.
-        search(key): Searches for a contact by name.
-        print_table(): Prints the structure of the hash table.
     '''
-def __init__(self, size):
+    def __init__(self, size):
         self.size = size
         self.data = [None] * size
 
     def hash_function(self, key):
-        # Simple hash: sum of ASCII values mod table size
         total = 0
         for char in key:
             total += ord(char)
@@ -55,14 +46,12 @@ def __init__(self, size):
         new_contact = Contact(key, number)
         new_node = Node(key, new_contact)
 
-        # If bucket is empty, place node here
         if self.data[index] is None:
             self.data[index] = new_node
             return
- # Otherwise traverse linked list
+
         current = self.data[index]
         while current:
-            # Duplicate key → update number
             if current.key == key:
                 current.value.number = number
                 return
@@ -70,7 +59,6 @@ def __init__(self, size):
                 break
             current = current.next
 
-        # Add new node at end of chain
         current.next = new_node
 
     def search(self, key):
@@ -84,7 +72,7 @@ def __init__(self, size):
 
         return None
 
-      def print_table(self):
+    def print_table(self):
         for i in range(self.size):
             print(f"Index {i}:", end=" ")
 
@@ -98,8 +86,7 @@ def __init__(self, size):
                 print()
 
 
-
-# Test your hash table implementation here.  
+# Test your hash table implementation here.
 table = HashTable(10)
 table.print_table()
 
@@ -113,7 +100,7 @@ print("Search result:", table.search("John"))
 
 print("\n--- Testing Collisions ---")
 table.insert("Amy", "111-222-3333")
-table.insert("May", "222-333-1111")  # may collide depending on hash
+table.insert("May", "222-333-1111")
 table.print_table()
 
 print("\n--- Updating Duplicate Key (Rebecca) ---")
@@ -121,8 +108,7 @@ table.insert("Rebecca", "999-444-9999")
 table.print_table()
 
 print("\n--- Searching for Missing Contact ---")
-print(table.search("Chris"))  # None
-
+print(table.search("Chris"))
 
 """ Design Memo
 
